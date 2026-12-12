@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poster DPI &amp; Crop Checker — check your image before printing</title>
+<meta name="description" content="Drop a JPG or PNG and see effective PPI, quality grade and crop for 8×10, 12×18, 18×24, 24×36 inch posters. Runs 100% in your browser; the image never leaves your device.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Poster DPI &amp; Crop Checker</h1>
+  <p class="sub">Drop a JPG or PNG. Everything runs in your browser — <strong>your image is never uploaded.</strong></p>
+
+  <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose or drop an image">
+    <p>Drop image here or <label class="link">choose a file<input id="file" type="file" accept="image/jpeg,image/png" hidden></label></p>
+  </div>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+
+  <section id="result" hidden>
+    <p id="info" class="info"></p>
+    <fieldset class="opts">
+      <legend>Options</legend>
+      <label>Orientation
+        <select id="orient"><option value="auto">Auto (match image)</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option><option value="asis">As listed</option></select>
+      </label>
+      <label>Custom (in) <input id="cw" type="number" min="1" max="200" step="0.5" placeholder="W"> × <input id="ch" type="number" min="1" max="200" step="0.5" placeholder="H"></label>
+      <button id="add" type="button">Add size</button>
+      <button id="csv" type="button">Save CSV</button>
+    </fieldset>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Preview (crop)</th><th>Size (in)</th><th>Effective PPI</th><th>Grade</th><th>Cropped</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note">Grades: ≥300 PPI Print Ready · 150–299 Acceptable · &lt;150 Low. Preview shows the centered crop that fills the sheet (cover fit).</p>
+  </section>
+
+  <aside class="slot" data-slot="printful">
+    <strong>Ready to print?</strong>
+    <span>Compare print-on-demand posters with <a href="https://www.printful.com/affiliates" rel="sponsored noopener" target="_blank">Printful</a>.</span>
+    <small>Affiliate link placeholder — replace with your approved tracking URL. We may earn a commission.</small>
+  </aside>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
